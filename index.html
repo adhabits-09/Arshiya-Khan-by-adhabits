@@ -8,7 +8,7 @@
 <meta name="description" content="A friendly, guided community to learn practical digital skills step by step with Arshiya Khan. Students, homemakers and working professionals welcome.">
 <meta property="og:title" content="Arshiya Khan – Learn Digital Skills Step by Step">
 <meta property="og:description" content="Join a supportive community and learn practical digital skills at your own pace.">
-<meta property="og:image" content="https://i.ibb.co/yBWDQLyM/arshiya.jpg">
+<meta property="og:image" content="https://i.ibb.co/2YttdBst/IMG-4342.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -244,7 +244,7 @@ footer p.d{max-width:620px;margin:10px auto 0;font-size:.78rem;opacity:.75}
       <a class="btn ghost lg" href="#about">Meet Arshiya ›</a>
     </div>
     <div class="stage rv" style="--d:.4s">
-      <div class="photo" id="photo"><img src="https://i.ibb.co/yBWDQLyM/arshiya.jpg" alt="Arshiya Khan" fetchpriority="high" referrerpolicy="no-referrer"></div>
+      <div class="photo" id="photo"><img src="https://i.ibb.co/2YttdBst/IMG-4342.png" alt="Arshiya Khan" fetchpriority="high" referrerpolicy="no-referrer"></div>
       <div class="glass g1">📱 Learn on phone<small>No laptop needed</small></div>
       <div class="glass g2">🤝 Supportive community<small>Guidance at every step</small></div>
     </div>
@@ -278,7 +278,7 @@ footer p.d{max-width:620px;margin:10px auto 0;font-size:.78rem;opacity:.75}
 <!-- MENTOR -->
 <section class="dark" id="about">
   <div class="container m-wrap">
-    <div class="m-photo rv"><img src="https://i.ibb.co/yBWDQLyM/arshiya.jpg" alt="Arshiya Khan" loading="lazy" referrerpolicy="no-referrer"></div>
+    <div class="m-photo rv"><img src="https://i.ibb.co/2YttdBst/IMG-4342.png" alt="Arshiya Khan" loading="lazy" referrerpolicy="no-referrer"></div>
     <div>
       <span class="eyebrow rv">Your mentor</span>
       <h2 class="title rv" style="--d:.1s">Hi, I'm <span class="grad" style="background-image:linear-gradient(100deg,#8ec5ff,#fff,#8ec5ff)">Arshiya Khan</span></h2>
@@ -441,6 +441,16 @@ $('#gp').onclick=()=>gal.scrollBy({left:-step(),behavior:'smooth'});
   th.src='https://i.ytimg.com/vi/'+ID+'/hqdefault.jpg';
   const play=()=>{box.innerHTML='<iframe src="https://www.youtube.com/embed/'+ID+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Community video"></iframe>';box.onclick=null;box.style.cursor='default'};
   box.onclick=play;box.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}};
+})();
+
+
+/* main photos (hero + mentor) switch between 2 pics every 3 seconds */
+(function(){
+  const P=["https://i.ibb.co/2YttdBst/IMG-4342.png","https://i.ibb.co/whmzP6vY/IMG-3493.png"],imgs=[$('#photo img'),$('.m-photo img')],ok=[true,true];let cur=0;
+  P.forEach((u,i)=>{const t=new Image();t.referrerPolicy='no-referrer';let tried=false;t.onload=()=>{ok[i]=true};t.onerror=()=>{if(!tried){tried=true;t.src='https://images.weserv.nl/?url='+encodeURIComponent(u.replace(/^https?:\/\//,''))}else ok[i]=false};t.src=u});
+  imgs.forEach(im=>{im.style.transition='opacity .6s ease'});
+  setInterval(()=>{const n=(cur+1)%P.length;if(!ok[n])return;cur=n;
+    imgs.forEach(im=>{im.style.opacity=0;setTimeout(()=>{im.removeAttribute('data-r');im.onerror=null;im.src=P[n];im.onload=()=>{im.style.opacity=1}},600)})},3000);
 })();
 
 /* reveal */
